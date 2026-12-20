@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Living Room TV">
+  <title>Living Room TV</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="power-btn" class="status-pill" type="button" aria-label="Wake or Sleep TV">
+          <span id="status-dot" class="status-dot dot-offline"></span>
+          <span id="status-label" class="status-label">TV</span>
+        </button>
+      </div>
+
+      <nav class="tab-switcher" aria-label="Main views">
+        <button id="tab-search-btn" class="tab-btn active" type="button">Search</button>
+        <button id="tab-discover-btn" class="tab-btn" type="button">New Releases</button>
+      </nav>
+
+      <div class="top-bar-right">
+        <button id="open-remote-btn" class="remote-open-btn" type="button">Remote</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tab 1: Search & Recently Launched -->
+      <section id="view-search" class="tab-view active">
+        <form id="search-form" class="search-bar" action="#" onsubmit="return false;">
+          <div class="search-input-wrap">
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search movies &amp; TV shows..."
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            >
+            <button id="search-clear-btn" class="search-clear-btn hidden" type="button" aria-label="Clear search">&times;</button>
+          </div>
+          <button id="search-submit-btn" class="search-submit-btn" type="submit">Search</button>
+        </form>
+
+        <div id="search-status-msg" class="section-subtitle">Recently Launched</div>
+        <div id="search-results" class="card-grid"></div>
+        <div id="search-filtered-footer" class="filtered-footer hidden"></div>
+      </section>
+
+      <!-- Tab 2: New Releases -->
+      <section id="view-discover" class="tab-view">
+        <div class="discover-filters">
+          <div class="select-wrap">
+            <select id="discover-type" class="filter-select" aria-label="Media type">
+              <option value="movie">Movies</option>
+              <option value="tv">TV Shows</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <select id="discover-category" class="filter-select" aria-label="Category">
+              <option value="all">All Recent</option>
+              <option value="bollywood">Bollywood</option>
+              <option value="thriller">Thriller</option>
+              <option value="comedy">Comedy</option>
+              <option value="action">Action</option>
+              <option value="drama">Drama</option>
+              <option value="scifi">Sci-Fi</option>
+              <option value="crime">Crime</option>
+              <option value="horror">Horror</option>
+              <option value="family">Family</option>
+              <option value="documentary">Documentary</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="discover-status-msg" class="section-subtitle hidden"></div>
+        <div id="discover-results" class="card-grid"></div>
+        <div class="load-more-wrap">
+          <button id="discover-load-more" class="load-more-btn hidden" type="button">Load More</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Now Launching / Remote Assist Sheet -->
+  <div id="remote-backdrop" class="sheet-backdrop hidden"></div>
+  <section id="remote-sheet" class="remote-sheet hidden" aria-label="TV Remote">
+    <div class="sheet-header">
+      <div class="sheet-title-wrap">
+        <div id="sheet-title" class="sheet-title">TV Remote</div>
+        <div id="sheet-subtitle" class="sheet-subtitle">Ready</div>
+      </div>
+      <button id="close-remote-btn" class="sheet-close-btn" type="button" aria-label="Close Remote">&times;</button>
+    </div>
+
+    <div id="resend-box" class="resend-box hidden">
+      <button id="resend-btn" class="resend-btn" type="button">&#8635; Re-send Title</button>
+      <div class="resend-hint">Picked your profile and landed on Home? Tap here.</div>
+    </div>
+
+    <div class="dpad-container">
+      <div class="dpad-row">
+        <button class="dpad-btn" type="button" data-key="DPAD_UP">&#9650;</button>
+      </div>
+      <div class="dpad-row">
+        <button class="dpad-btn" type="button" data-key="DPAD_LEFT">&#9664;</button>
+        <button class="dpad-btn dpad-ok" type="button" data-key="DPAD_CENTER">OK</button>
+        <button class="dpad-btn" type="button" data-key="DPAD_RIGHT">&#9654;</button>
+      </div>
+      <div class="dpad-row">
+        <button class="dpad-btn" type="button" data-key="DPAD_DOWN">&#9660;</button>
+      </div>
+    </div>
+
+    <div class="remote-actions-row">
+      <button class="remote-action-btn" type="button" data-key="BACK">Back</button>
+      <button class="remote-action-btn" type="button" data-key="MEDIA_PLAY_PAUSE">Play / Pause</button>
+      <button class="remote-action-btn" type="button" data-key="HOME">Home</button>
+    </div>
+
+    <div class="remote-volume-row">
+      <button class="remote-vol-btn" type="button" data-key="VOLUME_DOWN">Vol &minus;</button>
+      <button class="remote-vol-btn" type="button" data-key="VOLUME_UP">Vol +</button>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

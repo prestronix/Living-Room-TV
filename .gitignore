@@ -1,0 +1,14 @@
+# Secrets & local config
+.env
+
+# Runtime data, TV pairing certs, SQLite DB, cached posters & logs
+data/
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store
